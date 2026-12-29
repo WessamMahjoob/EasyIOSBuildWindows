@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2 — 2026-12-30
+
+- **Updates card**: checks this tool, xtool, Swift, the Linux packages, WSL and the iOS SDK, with one-click updates and *Update all*.
+- xtool older than 1.26 is now a setup step to fix: it can't sign apps any more.
+- Installing on a newly added iPhone waits and retries while Apple registers it. Clearer hints for sign-in identity errors.
+- **Swift packages**: packages referenced by the Xcode project (Firebase 13+, AppLovin MAX, Facebook, …) are resolved with SwiftPM and linked. Firebase uses the official prebuilt `Firebase.zip`. Packages that need their Swift/ObjC source compiled are reported, not built.
+- **.xcframework plugins** in the export use the device slice (before, the simulator one could be embedded) and win over an older loose `.a` with the same name.
+- ObjC files that need clang modules are retried with them.
+- Resource bundles inside static frameworks are copied to the app.
+- Read-only SDK files no longer break signing with xtool 1.25+ (*Permission denied*).
+
 ## v0.1 — 2026-12-09
 
 First release of **Easy iOS Build (Windows)**.

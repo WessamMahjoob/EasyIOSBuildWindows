@@ -1,4 +1,4 @@
-# Easy iOS Build (Windows) · v0.1
+# Easy iOS Build (Windows) · v0.2
 
 **Build your Unity game for iPhone and run it on your own device — from Windows, with no Mac and no Xcode.**
 
@@ -10,7 +10,7 @@ One window in Unity. One button. It exports your project, compiles it in WSL, si
   <img src="docs/03-building.png" width="380" alt="Easy iOS Build: building">
 </p>
 
-> **v0.1 — early release.** It works end to end on our machines (Unity 6.6, Windows 11, iPhone on iOS 26). Expect rough edges, and please report what breaks.
+> **v0.2 — early release.** It works end to end on our machines (Unity 6.0 and 6.6, Windows 11, iPhone on iOS 26 and 27). Expect rough edges, and please report what breaks.
 
 ---
 
@@ -25,7 +25,7 @@ One window in Unity. One button. It exports your project, compiles it in WSL, si
 
 ## Install
 
-1. Download **`EasyIOSBuild-v0.1.unitypackage`** from [Releases](../../releases).
+1. Download **`EasyIOSBuild-v0.2.unitypackage`** from [Releases](../../releases).
 2. In Unity: **Assets → Import Package → Custom Package…** and pick the file.
 3. Open **Tools → Easy iOS Build**.
 
@@ -43,7 +43,7 @@ The window checks everything your PC needs and **only lets you do one step at a 
 | 2 | **WSL 2 + Ubuntu** → **Install** | Accept the admin prompt. A window opens (it may be **behind Unity**): Ubuntu asks for a new **Linux username and password**. When you see the `name@pc:~$` prompt, type **`exit`** and press Enter. |
 | 3 | **Linux packages** → **Install** | Wait. Installs `usbmuxd`, `libimobiledevice`, `rsync`, `zip`, etc. |
 | 4 | **Swift toolchain (clang)** → **Install** | Wait a few minutes (a few hundred MB). This is the compiler that builds iOS code on Linux. |
-| 5 | **xtool** → **Install** | Wait. |
+| 5 | **xtool** → **Get latest** | Wait. |
 | 6 | **iOS SDK** → **Choose Xcode.xip…** | Pick the `Xcode.xip` you downloaded. The SDK is extracted from it (takes a while). |
 | 7 | **Apple ID** → **Sign in…** | A terminal opens. Type your Apple ID, password and 2FA code **there** (the tool never sees or stores them). |
 | 8 | **Disk space / Pods download** | Just checks. |
@@ -64,7 +64,7 @@ Press **▶ Build & Run**. You'll see the progress card: **Export → Compile �
 
 | Switch | What it does |
 |--------|--------------|
-| **CocoaPods** | Downloads and links iOS pods (ad SDKs like LevelPlay, Firebase, …). No Ruby, no Mac. Turn it off only if your project has no iOS pods — the tool tells you if it does. |
+| **CocoaPods** | Downloads and links iOS pods and Swift packages (ad SDKs like LevelPlay and AppLovin MAX, Firebase, Facebook, …). No Ruby, no Mac. Turn it off only if your project has no iOS pods — the tool tells you if it does. |
 | **Dev build** | Unity development build (profiler, script debugging). |
 | **Clean export** | Re-exports the Xcode project from scratch each build. Slower; use it if a build acts strange. |
 
@@ -92,6 +92,21 @@ The **Log** card is collapsed by default. Open it to see every step; it opens by
 - **Allow certificate revoke** — free Apple IDs may need to revoke an old development certificate to sign on this PC. Off: the build stops and explains. On: it revokes (other sideloaded apps signed with the old certificate stop opening until reinstalled).
 - **Apple ID + Sign out** — shows who you're signed in as.
 
+## Updates
+
+The **Updates** card checks for new versions when you open the window (at most every 6 hours; **Check now** checks right away). Nothing is installed until you press **Update** or **Update all**.
+
+| Item | What Update does |
+|------|------------------|
+| **Easy iOS Build** | Downloads the new package from the public repo, checks its SHA-256 and swaps in the new DLL. |
+| **xtool** | Downloads the latest release, checks its SHA-256 and keeps the old one as `~/.local/bin/xtool.AppImage.previous`. You may need to sign in again. |
+| **Swift toolchain** | Updates within the same version line (6.4.3 → 6.4.4), so it keeps matching your iOS SDK. |
+| **Linux packages** | Upgrades only the packages this tool uses. |
+| **WSL** | Runs `wsl --update` (admin prompt, WSL restarts). |
+| **iOS SDK** | Warns when your iPhone runs a newer major iOS than the SDK; choose a newer `Xcode.xip`. |
+
+Turn it off with **⚙ → Check for updates**.
+
 ## Signing in and out
 
 **Sign in:** the **Apple ID** step opens a terminal running `xtool auth login`. Your password and 2FA code are typed only into that terminal and sent only to Apple.
@@ -116,6 +131,7 @@ The **Log** card is collapsed by default. Open it to see every step; it opens by
 | *Turn on Developer Mode* | iPhone: Settings → Privacy & Security → Developer Mode → On, restart. |
 | *Maximum number of apps* | Delete an old sideloaded app from the phone (free Apple IDs: 3 max). |
 | App installs but won't open | Settings → General → VPN & Device Management → trust your Apple ID. |
+| *xtool … can't sign apps any more* | Press **Get latest** on the xtool step, then sign in to your Apple ID again. |
 | Anything else | Open **Log**, press **Copy**, and open an issue with it. |
 
 ## Credits — standing on the shoulders of
@@ -131,13 +147,12 @@ This tool would not exist without these projects. Thank you.
 
 ## What's next
 
-v0.1 is the foundation. Coming up:
+Coming up:
 
 - Device log and crash reports inside the window
 - Wireless installs after the first USB pairing
 - Faster first builds (shared IL2CPP cache)
-- More SDK coverage tests (Firebase, AppLovin, …)
-- Update checker
+- More SDK coverage tests
 
 ## License
 
